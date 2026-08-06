@@ -1,0 +1,7 @@
+error[E0599]: no method named `result` found for struct `Session<dialogue::AwaitingTrip>` in the current scope
+  --> dialogues/result_before_done.rs:16:21
+   |
+16 |     let _ = session.result();
+   |                     ^^^^^^ method not found in `Session<dialogue::AwaitingTrip>`
+   |
+   = note: the method was found for `Session<dialogue::Done>`

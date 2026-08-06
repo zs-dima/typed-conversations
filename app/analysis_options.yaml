@@ -1,0 +1,25 @@
+# The shared ruleset, vendored from auth-app; see packages/lints_tool. It
+# carries one edit for this repository: `lib/**/generated/**` is NOT excluded
+# from analysis, because the generated library is the artefact the contract
+# compiler produces and `make flutter-analyze` is the gate on the emitter.
+#
+# Formatting is handled the other way round: the emitted file carries a
+# `// dart format off` marker, so `dart format` reads it and leaves it alone.
+# That is what lets `make contract` run on a machine with no Dart SDK.
+include: package:lints_tool/lints_tool.yaml
+
+formatter:
+  page_width: 120
+  trailing_commas: preserve
+
+analyzer:
+  errors:
+    # Exhaustiveness over the sealed hierarchy is the whole of the guarantee
+    # Dart can make, and it is the project's thesis rather than a house style,
+    # so it is pinned here and not in the shared ruleset.
+    #
+    # Both are already errors under a stock Dart 3.12, so these lines hold the
+    # severity rather than raise it. Kept for that reason and not for effect:
+    # the guarantee should not quietly become a warning under a future SDK.
+    non_exhaustive_switch_statement: error
+    non_exhaustive_switch_expression: error

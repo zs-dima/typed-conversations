@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "travellers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9,
+      "description": "How many travellers"
+    },
+    "cabin": {
+      "type": "string",
+      "enum": ["economy", "business"],
+      "description": "Which cabin"
+    }
+  },
+  "required": ["travellers", "cabin"]
+}

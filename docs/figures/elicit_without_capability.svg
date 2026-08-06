@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2182" height="440" viewBox="0 0 2182 440" role="img" aria-label="rustc diagnostic">
+  <rect width="100%" height="100%" rx="8" fill="#1c1b22"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">
+    <text x="20" y="36.0" fill="#f87171" xml:space="preserve">error[E0277]: `()` is not proof that the client can answer an elicitation</text>
+    <text x="20" y="56.0" fill="#7dd3fc" xml:space="preserve">  --&gt; dialogues/elicit_without_capability.rs:12:33</text>
+    <text x="20" y="76.0" fill="#7dd3fc" xml:space="preserve">   |</text>
+    <text x="20" y="96.0" fill="#e5e7eb" xml:space="preserve">12 |     let _ = forms::TRIP.request(());</text>
+    <text x="20" y="116.0" fill="#7dd3fc" xml:space="preserve">   |                         ------- ^^ not a capability witness</text>
+    <text x="20" y="136.0" fill="#7dd3fc" xml:space="preserve">   |                         |</text>
+    <text x="20" y="156.0" fill="#7dd3fc" xml:space="preserve">   |                         required by a bound introduced by this call</text>
+    <text x="20" y="176.0" fill="#7dd3fc" xml:space="preserve">   |</text>
+    <text x="20" y="196.0" fill="#4ade80" xml:space="preserve">   = help: the trait `CanElicit` is not implemented for `()`</text>
+    <text x="20" y="216.0" fill="#a5b4fc" xml:space="preserve">   = note: MRTR Server Requirement 7: Servers MUST NOT send an `inputRequests` that the client has not declared support for. The only proof is a `Capability&lt;Elicitation&gt;`, and its one constructor reads the capabilities the client declared on this request.</text>
+    <text x="20" y="236.0" fill="#4ade80" xml:space="preserve">help: the trait `CanElicit` is implemented for `Capability&lt;Elicitation&gt;`</text>
+    <text x="20" y="256.0" fill="#7dd3fc" xml:space="preserve">  --&gt; $WORKSPACE/crates/dialogue/src/wire.rs</text>
+    <text x="20" y="276.0" fill="#7dd3fc" xml:space="preserve">   |</text>
+    <text x="20" y="296.0" fill="#7dd3fc" xml:space="preserve">   | impl CanElicit for Capability&lt;Elicitation&gt; {}</text>
+    <text x="20" y="316.0" fill="#7dd3fc" xml:space="preserve">   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</text>
+    <text x="20" y="336.0" fill="#a5b4fc" xml:space="preserve">note: required by a bound in `AskForm::request`</text>
+    <text x="20" y="356.0" fill="#7dd3fc" xml:space="preserve">  --&gt; $OUT_DIR[dialogue]/booking.rs</text>
+    <text x="20" y="376.0" fill="#7dd3fc" xml:space="preserve">   |</text>
+    <text x="20" y="396.0" fill="#7dd3fc" xml:space="preserve">   |     pub fn request&lt;C: CanElicit&gt;(self, _proof: C) -&gt; (String, InputRequest) {</text>
+    <text x="20" y="416.0" fill="#7dd3fc" xml:space="preserve">   |                       ^^^^^^^^^ required by this bound in `AskForm::request`</text>
+  </g>
+</svg>

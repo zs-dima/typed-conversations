@@ -1,0 +1,10 @@
+error[E0382]: use of moved value: `session`
+  --> dialogues/double_respond.rs:20:19
+   |
+15 |     let session = Session::new().call(BookTrip {
+   |         ------- move occurs because `session` has type `Session<dialogue::AwaitingTrip>`, which does not implement the `Copy` trait
+...
+19 |     let _first = session.respond(answers.clone());
+   |                  ------- value moved here
+20 |     let _second = session.respond(answers);
+   |                   ^^^^^^^ value used here after move

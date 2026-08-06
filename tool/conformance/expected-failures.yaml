@@ -1,0 +1,54 @@
+# Scenarios the official suite runs that this server does not aim to pass,
+# each with the reason. The MRTR elicitation scenarios, the subject of this
+# repository, are all expected green and are NOT listed here:
+# a regression in them fails `make conformance`.
+#
+# Format: `<scenario>` or `<scenario>:<check-id>` (runner `--expected-failures`).
+
+server:
+# Generic content fixtures: prescribed test tools returning images, audio,
+# embedded resources, progress and errors. This server serves one tool,
+# book_trip, and the SEP-2322 fixtures; a content-type gallery is not it.
+  - tools-call-simple-text
+  - tools-call-image
+  - tools-call-audio
+  - tools-call-embedded-resource
+  - tools-call-mixed-content
+  - tools-call-error
+  - tools-call-with-progress
+  - json-schema-2020-12
+
+# Prompt and resource fixtures: prescribed prompts/resources to read. The
+# server declares the capabilities and answers the list requests (empty), but
+# publishes no fixtures behind them.
+  - resources-read-text
+  - resources-read-binary
+  - resources-templates-read
+  - prompts-get-simple
+  - prompts-get-with-args
+  - prompts-get-embedded-resource
+  - prompts-get-with-image
+
+# MRTR input kinds other than elicitation. The dialogue this repository types
+# asks its user forms; sampling and roots requests are different input kinds
+# with their own fixtures, and prompts/get MRTR needs a prompt fixture.
+  - input-required-result-basic-sampling
+  - input-required-result-basic-list-roots
+  - input-required-result-multiple-input-requests
+  - input-required-result-non-tool-request
+
+# SEPs outside this demonstration's scope.
+  - caching
+  - http-custom-header-server-validation
+
+# rmcp 3.0.1 rejects optional whitespace around Mcp-Name header values
+# (RFC 9110 §5.5 says to trim it). Transport behaviour, pinned dependency;
+# every other header-validation check passes.
+  - http-header-validation:sep-2243-server-accepts-whitespace-header-value
+
+# SHOULD-level warnings from rmcp's default resources handler: unknown
+# resources get -32601 rather than -32602, and the error data omits the URI.
+# The scenario's one MUST check passes; the runner's baseline accounting
+# counts the warnings against it.
+  - sep-2164-resource-not-found:sep-2164-error-code
+  - sep-2164-resource-not-found:sep-2164-data-uri

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1149" height="440" viewBox="0 0 1149 440" role="img" aria-label="rustc diagnostic">
+  <rect width="100%" height="100%" rx="8" fill="#1c1b22"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">
+    <text x="20" y="36.0" fill="#f87171" xml:space="preserve">error[E0004]: non-exhaustive patterns: `Resumed::AwaitingConfirmation(_)` not covered</text>
+    <text x="20" y="56.0" fill="#7dd3fc" xml:space="preserve">  --&gt; dialogues/resume_without_match.rs:15:11</text>
+    <text x="20" y="76.0" fill="#7dd3fc" xml:space="preserve">   |</text>
+    <text x="20" y="96.0" fill="#e5e7eb" xml:space="preserve">15 |     match resumed {</text>
+    <text x="20" y="116.0" fill="#7dd3fc" xml:space="preserve">   |           ^^^^^^^ pattern `Resumed::AwaitingConfirmation(_)` not covered</text>
+    <text x="20" y="136.0" fill="#7dd3fc" xml:space="preserve">   |</text>
+    <text x="20" y="156.0" fill="#a5b4fc" xml:space="preserve">note: `Resumed` defined here</text>
+    <text x="20" y="176.0" fill="#7dd3fc" xml:space="preserve">  --&gt; $OUT_DIR[dialogue]/booking.rs</text>
+    <text x="20" y="196.0" fill="#7dd3fc" xml:space="preserve">   |</text>
+    <text x="20" y="216.0" fill="#7dd3fc" xml:space="preserve">   | pub enum Resumed {</text>
+    <text x="20" y="236.0" fill="#7dd3fc" xml:space="preserve">   | ^^^^^^^^^^^^^^^^</text>
+    <text x="20" y="256.0" fill="#e5e7eb" xml:space="preserve">...</text>
+    <text x="20" y="276.0" fill="#7dd3fc" xml:space="preserve">   |     AwaitingConfirmation(Session&lt;AwaitingConfirmation&gt;),</text>
+    <text x="20" y="296.0" fill="#7dd3fc" xml:space="preserve">   |     -------------------- not covered</text>
+    <text x="20" y="316.0" fill="#a5b4fc" xml:space="preserve">   = note: the matched value is of type `Resumed`</text>
+    <text x="20" y="336.0" fill="#4ade80" xml:space="preserve">help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown</text>
+    <text x="20" y="356.0" fill="#7dd3fc" xml:space="preserve">   |</text>
+    <text x="20" y="376.0" fill="#e5e7eb" xml:space="preserve">17 ~         Resumed::AwaitingParty(_) =&gt; {},</text>
+    <text x="20" y="396.0" fill="#e5e7eb" xml:space="preserve">18 +         Resumed::AwaitingConfirmation(_) =&gt; todo!()</text>
+    <text x="20" y="416.0" fill="#7dd3fc" xml:space="preserve">   |</text>
+  </g>
+</svg>

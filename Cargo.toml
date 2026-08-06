@@ -1,0 +1,64 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+repository = "https://github.com/zs-dima/typed-conversations"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Demands #[must_use] on every public getter.
+must_use_candidate = "allow"
+
+[workspace.dependencies]
+dialogue = { path = "crates/dialogue" }
+dialogue-codegen = { path = "crates/dialogue-codegen" }
+server = { path = "crates/server" }
+client = { path = "crates/client" }
+
+# MCP
+rmcp = "=3.0.1"
+
+# Async
+tokio = "1"
+
+# Hosts rmcp's tower service for Streamable HTTP
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# The arguments digest inside the request-state binding. MRTR Server
+# Requirement 5 asks for "a digest of its salient parameters".
+sha2 = "0.11"
+
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+clap = { version = "4.5", features = ["derive", "env"] }
+anyhow = "1"
+thiserror = "2"
+
+pretty_assertions = "1"
+trybuild = "1"
+# Dev-only, for the server's HTTP integration test.
+tower = { version = "0.5", features = ["util"] }
+http = "1"
+http-body-util = "0.1"
+
+# Demo profile: build time matters more than peak speed. 
+# Nothing here is measured (article #1 did the measuring) 
+# so there is no reason to pay for fat LTO on every iteration.
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 16
+strip = true

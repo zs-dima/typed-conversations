@@ -1,0 +1,5 @@
+error[E0599]: no method named `clone` found for struct `Session<P>` in the current scope
+  --> dialogues/clone_a_session.rs:19:26
+   |
+19 |     let _spare = session.clone();
+   |                          ^^^^^ method not found in `Session<dialogue::AwaitingTrip>`

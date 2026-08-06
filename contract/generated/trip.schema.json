@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "destination": {
+      "type": "string",
+      "description": "Destination airport"
+    },
+    "dates": {
+      "type": "string",
+      "description": "Outbound and return"
+    }
+  },
+  "required": ["destination", "dates"]
+}

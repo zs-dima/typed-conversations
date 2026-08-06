@@ -1,0 +1,35 @@
+[graph]
+all-features = true
+
+[advisories]
+ignore = []
+
+# Permissive only, and exactly what the graph actually contains.
+#
+# The list is not inherited wholesale from the sibling repository: cargo-deny
+# reports `license-not-encountered` for every allowed licence nothing uses, and
+# seven such warnings on every run is how a tool gets ignored. An entry is added
+# when a dependency brings it, with a note saying which one, so removing a
+# dependency later is enough information to remove its licence too.
+#
+# Unicode-3.0 arrives via unicode-ident, under `(MIT OR Apache-2.0) AND
+# Unicode-3.0`. BSD-3-Clause arrives via matchit (axum's router), under
+# `MIT AND BSD-3-Clause`, with the Streamable HTTP transport.
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Unicode-3.0",
+    "BSD-3-Clause",
+]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Workspace members are path dependencies without a version requirement.
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

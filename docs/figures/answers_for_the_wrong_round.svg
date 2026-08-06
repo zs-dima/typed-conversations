@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="704" height="380" viewBox="0 0 704 380" role="img" aria-label="rustc diagnostic">
+  <rect width="100%" height="100%" rx="8" fill="#1c1b22"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">
+    <text x="20" y="36.0" fill="#f87171" xml:space="preserve">error[E0308]: mismatched types</text>
+    <text x="20" y="56.0" fill="#7dd3fc" xml:space="preserve">  --&gt; dialogues/answers_for_the_wrong_round.rs:18:29</text>
+    <text x="20" y="76.0" fill="#7dd3fc" xml:space="preserve">   |</text>
+    <text x="20" y="96.0" fill="#e5e7eb" xml:space="preserve">18 |       let _ = session.respond(PartyAnswers {</text>
+    <text x="20" y="116.0" fill="#7dd3fc" xml:space="preserve">   |  _____________________-------_^</text>
+    <text x="20" y="136.0" fill="#7dd3fc" xml:space="preserve">   | |                     |</text>
+    <text x="20" y="156.0" fill="#7dd3fc" xml:space="preserve">   | |                     arguments to this method are incorrect</text>
+    <text x="20" y="176.0" fill="#e5e7eb" xml:space="preserve">19 | |         travellers: 2,</text>
+    <text x="20" y="196.0" fill="#e5e7eb" xml:space="preserve">20 | |         cabin: Cabin::Economy,</text>
+    <text x="20" y="216.0" fill="#e5e7eb" xml:space="preserve">21 | |     });</text>
+    <text x="20" y="236.0" fill="#7dd3fc" xml:space="preserve">   | |_____^ expected `TripAnswers`, found `PartyAnswers`</text>
+    <text x="20" y="256.0" fill="#7dd3fc" xml:space="preserve">   |</text>
+    <text x="20" y="276.0" fill="#a5b4fc" xml:space="preserve">note: method defined here</text>
+    <text x="20" y="296.0" fill="#7dd3fc" xml:space="preserve">  --&gt; $OUT_DIR[dialogue]/booking.rs</text>
+    <text x="20" y="316.0" fill="#7dd3fc" xml:space="preserve">   |</text>
+    <text x="20" y="336.0" fill="#7dd3fc" xml:space="preserve">   |     pub fn respond(self, answers: TripAnswers) -&gt; Session&lt;AwaitingParty&gt; {</text>
+    <text x="20" y="356.0" fill="#7dd3fc" xml:space="preserve">   |            ^^^^^^^</text>
+  </g>
+</svg>

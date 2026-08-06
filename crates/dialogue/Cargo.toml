@@ -1,0 +1,31 @@
+[package]
+name = "dialogue"
+description = "The booking dialogue whose phase is a type, generated from the contract"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[dependencies]
+rmcp = { workspace = true, features = ["request-state"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+
+# The contract compiler runs at build time and ships nothing into the binary.
+[build-dependencies]
+dialogue-codegen = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+# The integration test builds `InputResponses` by hand: it exercises the wire
+# shape a client actually sends, not a convenience constructor of ours.
+rmcp = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

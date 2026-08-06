@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "confirm": {
+      "type": "boolean",
+      "description": "Confirm the quote"
+    }
+  },
+  "required": ["confirm"]
+}

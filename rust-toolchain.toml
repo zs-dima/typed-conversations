@@ -1,0 +1,12 @@
+# The committed `.stderr` files under crates/illegal-dialogues are compiler
+# output, and rustc rewords diagnostics between releases. Without a pin, the
+# first contributor on a newer stable sees eight failures in `make ui` that
+# describe nothing they changed, and the documented remedy — `make ui-accept` —
+# would rewrite the article's figure sources against a compiler the article was
+# not written on.
+#
+# So the version is the project's, not the machine's. It is the same 1.97 that
+# `rust-version` declares and that CI pins for the trybuild job.
+[toolchain]
+channel = "1.97"
+components = ["rustfmt", "clippy"]

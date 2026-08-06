@@ -1,0 +1,56 @@
+// The booking dialogue, described once: the phases, the edges between them,
+// and the forms each phase puts in front of the user.
+//
+// Everything downstream is generated from this file. See docs/CONTRACT.md for
+// the language and what each output guarantees.
+
+dialogue Booking {
+    tool "book_trip"
+    opens BookTrip
+
+    // Idle has no form: nothing has been asked yet, so there is no state to
+    // carry and this phase is never sealed into a requestState.
+    phase Idle                                -> AwaitingTrip
+    phase AwaitingTrip         asks Trip      -> AwaitingParty
+    phase AwaitingParty        asks Party     -> AwaitingConfirmation
+
+    // The only branch in the dialogue, and the only back edge. Declining the
+    // quote does not end the call: it asks for the trip again.
+    phase AwaitingConfirmation asks Confirm   -> Confirmed { Booked: Done, Amend: AwaitingTrip }
+
+    // Terminal: a result, and no requestState.
+    phase Done                                yields Booking
+
+    // The string after the form name is the `message` of the
+    // `elicitation/create` request. The per-field prompts become `description`
+    // inside `requestedSchema`, which is where the elicitation shape puts them.
+    ask Trip "Where are you going, and when?" {
+        destination : string                     "Destination airport"
+        dates       : string                     "Outbound and return"
+    }
+
+    // The range is not decoration: it becomes `minimum` and `maximum` in the
+    // schema the server publishes, and a check in the generated parser, so a
+    // party of ten is refused before any arithmetic sees it. So is a party of
+    // four billion, and by the same check rather than a different one: four
+    // billion still fits a `u32`, so it fails the range. Only past `u32::MAX`
+    // does the conversion refuse it first, and there the parser reports it as
+    // malformed instead of out of range.
+    ask Party "Who is travelling?" {
+        travellers  : int(1..9)                  "How many travellers"
+        cabin       : enum(economy, business)    "Which cabin"
+    }
+
+    ask Confirm "Shall we book it?" {
+        confirm     : bool                       "Confirm the quote"
+    }
+
+    message BookTrip {
+        origin      : string
+    }
+
+    message Booking {
+        booking_ref : string
+        quote_cents : int
+    }
+}

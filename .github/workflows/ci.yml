@@ -1,0 +1,148 @@
+name: CI
+
+# Jobs arrive with the phase that makes them meaningful (docs/plan.md § 4).
+# `conformance` is deliberately not one: it shells out to `npx` for a suite that
+# is fetched from the network and pinned only by version, so it is a manual run
+# (`make conformance`) and its baseline is committed instead. See
+# docs/DEVIATIONS.md.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -Dwarnings
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --all -- --check
+
+  clippy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo clippy --all-targets --all-features -- -D warnings
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        toolchain: [stable, "1.97"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.toolchain }}
+      - uses: Swatinem/rust-cache@v2
+      # illegal-dialogues runs in the `ui` job instead (tool/makefile/test.mk).
+      - run: cargo test --workspace --exclude illegal-dialogues --all-features
+
+  doc:
+    runs-on: ubuntu-latest
+    # RUSTDOCFLAGS, not RUSTFLAGS: the latter never reaches rustdoc, so a rotted
+    # intra-doc link would be a warning nobody sees.
+    env:
+      RUSTDOCFLAGS: -Dwarnings
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      # Through `make`, so this cannot drift from what `make doc` runs. The
+      # --document-private-items it carries is the point: the private modules
+      # are where this repository's prose lives, and without it a dead link in
+      # one of them is not a warning either (tool/makefile/rust.mk).
+      - run: make doc
+
+  deny:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: EmbarkStudios/cargo-deny-action@v2
+
+  contract-reproducible:
+    # Regenerating must change nothing (docs/CONTRACT.md). Needs no Dart SDK.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: make contract-check
+
+  ui:
+    # Pinned toolchain, RUSTFLAGS cleared (tool/makefile/test.mk).
+    runs-on: ubuntu-latest
+    env:
+      RUSTFLAGS: ""
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.97"
+      - uses: Swatinem/rust-cache@v2
+      - run: make ui
+
+  figures-reproducible:
+    # Re-rendering the figures from the committed .stderr must change nothing.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: make figures
+      # --intent-to-add first: `git diff` does not see an untracked file, so a
+      # new fixture would render a new SVG and still pass.
+      - run: git add --intent-to-add -- docs/figures
+      - run: git diff --exit-code -- docs/figures
+
+  scene-reattach:
+    # The claim of the article, as a pass/fail test.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: make scene-reattach
+
+  demo:
+    # The command the README leads with has to work on a clean checkout.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: make demo
+
+  flutter:
+    # Windows, and `flutter-build` rather than analysis alone: the Win32 screen
+    # capture is the one part of the app no other job compiles. `make video` is
+    # not a CI job, because it records a desktop and CI has none.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          # Pinned, like every other version this repo measures against.
+          flutter-version: 3.44.6
+          channel: stable
+      - uses: CQLabs/setup-dcm@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: make flutter-check
+      - run: make flutter-build

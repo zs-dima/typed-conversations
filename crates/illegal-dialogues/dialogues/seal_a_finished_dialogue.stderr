@@ -1,0 +1,25 @@
+error[E0277]: a dialogue in phase `dialogue::Done` is never carried in a requestState
+  --> dialogues/seal_a_finished_dialogue.rs:17:20
+   |
+17 |     let _ = booked.seal(codec, binding, Duration::from_mins(15));
+   |                    ^^^^ this phase cannot be sealed
+   |
+   = help: the trait `Sealable` is not implemented for `dialogue::Done`
+   = note: only a phase a round can end in is sealed: AwaitingTrip, AwaitingParty and AwaitingConfirmation. Idle precedes the first call, and Done returns a result instead of a requestState.
+help: the following other types implement trait `Sealable`
+  --> $OUT_DIR[dialogue]/booking.rs
+   |
+   | impl Sealable for AwaitingTrip {}
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `dialogue::AwaitingTrip`
+   | impl Sealable for AwaitingParty {}
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `dialogue::AwaitingParty`
+   | impl Sealable for AwaitingConfirmation {}
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `dialogue::AwaitingConfirmation`
+note: required by a bound in `Session::<P>::seal`
+  --> $OUT_DIR[dialogue]/booking.rs
+   |
+   |     pub fn seal(
+   |            ---- required by a bound in this associated function
+...
+   |         P: Sealable,
+   |            ^^^^^^^^ required by this bound in `Session::<P>::seal`

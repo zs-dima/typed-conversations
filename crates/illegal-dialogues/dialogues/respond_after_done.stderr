@@ -1,0 +1,10 @@
+error[E0599]: no method named `respond` found for struct `Session<dialogue::Done>` in the current scope
+  --> dialogues/respond_after_done.rs:10:20
+   |
+10 |     let _ = booked.respond(answers);
+   |                    ^^^^^^^ method not found in `Session<dialogue::Done>`
+   |
+   = note: the method was found for
+           - `Session<dialogue::AwaitingConfirmation>`
+           - `Session<dialogue::AwaitingParty>`
+           - `Session<dialogue::AwaitingTrip>`

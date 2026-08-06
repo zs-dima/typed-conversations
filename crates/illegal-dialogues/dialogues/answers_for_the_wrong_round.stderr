@@ -1,0 +1,17 @@
+error[E0308]: mismatched types
+  --> dialogues/answers_for_the_wrong_round.rs:18:29
+   |
+18 |       let _ = session.respond(PartyAnswers {
+   |  _____________________-------_^
+   | |                     |
+   | |                     arguments to this method are incorrect
+19 | |         travellers: 2,
+20 | |         cabin: Cabin::Economy,
+21 | |     });
+   | |_____^ expected `TripAnswers`, found `PartyAnswers`
+   |
+note: method defined here
+  --> $OUT_DIR[dialogue]/booking.rs
+   |
+   |     pub fn respond(self, answers: TripAnswers) -> Session<AwaitingParty> {
+   |            ^^^^^^^

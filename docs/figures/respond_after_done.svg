@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="905" height="240" viewBox="0 0 905 240" role="img" aria-label="rustc diagnostic">
+  <rect width="100%" height="100%" rx="8" fill="#1c1b22"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">
+    <text x="20" y="36.0" fill="#f87171" xml:space="preserve">error[E0599]: no method named `respond` found for struct `Session&lt;dialogue::Done&gt;` in the current scope</text>
+    <text x="20" y="56.0" fill="#7dd3fc" xml:space="preserve">  --&gt; dialogues/respond_after_done.rs:10:20</text>
+    <text x="20" y="76.0" fill="#7dd3fc" xml:space="preserve">   |</text>
+    <text x="20" y="96.0" fill="#e5e7eb" xml:space="preserve">10 |     let _ = booked.respond(answers);</text>
+    <text x="20" y="116.0" fill="#7dd3fc" xml:space="preserve">   |                    ^^^^^^^ method not found in `Session&lt;dialogue::Done&gt;`</text>
+    <text x="20" y="136.0" fill="#7dd3fc" xml:space="preserve">   |</text>
+    <text x="20" y="156.0" fill="#a5b4fc" xml:space="preserve">   = note: the method was found for</text>
+    <text x="20" y="176.0" fill="#e5e7eb" xml:space="preserve">           - `Session&lt;dialogue::AwaitingConfirmation&gt;`</text>
+    <text x="20" y="196.0" fill="#e5e7eb" xml:space="preserve">           - `Session&lt;dialogue::AwaitingParty&gt;`</text>
+    <text x="20" y="216.0" fill="#e5e7eb" xml:space="preserve">           - `Session&lt;dialogue::AwaitingTrip&gt;`</text>
+  </g>
+</svg>

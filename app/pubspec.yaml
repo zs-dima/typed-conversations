@@ -1,0 +1,54 @@
+name: booking_app
+description: The Dart half of typed-conversations, with the booking dialogue's phases as sealed classes and the app that books over them.
+
+publish_to: "none"
+
+version: 1.0.0
+
+homepage: https://github.com/zs-dima/typed-conversations
+repository: https://github.com/zs-dima/typed-conversations
+issue_tracker: https://github.com/zs-dima/typed-conversations/issues
+
+topics: [mcp, elicitation, state-machine, code-generation, flutter]
+
+platforms: {android, windows}
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  # Flutter SDK
+  flutter:
+    sdk: flutter
+
+  meta: any
+
+  # State management
+  control: 0.2.0
+
+  # MCP
+  mcp_dart: 2.4.0
+
+  # Handoff: render it, read it by camera, read it off the screen, decode it
+  qr_flutter: 4.1.0
+  mobile_scanner: 7.4.0
+  zxing2: 0.2.4
+  image: 4.9.1
+
+  # Win32 screen capture
+  win32: 6.4.0
+  ffi: 2.2.0
+
+  # Scene layout
+  window_manager: 0.5.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  test: ^1.31.0
+
+  lints_tool:
+    path: packages/lints_tool
+
+flutter:
+  uses-material-design: true

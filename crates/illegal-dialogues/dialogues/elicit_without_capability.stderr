@@ -1,0 +1,20 @@
+error[E0277]: `()` is not proof that the client can answer an elicitation
+  --> dialogues/elicit_without_capability.rs:12:33
+   |
+12 |     let _ = forms::TRIP.request(());
+   |                         ------- ^^ not a capability witness
+   |                         |
+   |                         required by a bound introduced by this call
+   |
+   = help: the trait `CanElicit` is not implemented for `()`
+   = note: MRTR Server Requirement 7: Servers MUST NOT send an `inputRequests` that the client has not declared support for. The only proof is a `Capability<Elicitation>`, and its one constructor reads the capabilities the client declared on this request.
+help: the trait `CanElicit` is implemented for `Capability<Elicitation>`
+  --> $WORKSPACE/crates/dialogue/src/wire.rs
+   |
+   | impl CanElicit for Capability<Elicitation> {}
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `AskForm::request`
+  --> $OUT_DIR[dialogue]/booking.rs
+   |
+   |     pub fn request<C: CanElicit>(self, _proof: C) -> (String, InputRequest) {
+   |                       ^^^^^^^^^ required by this bound in `AskForm::request`

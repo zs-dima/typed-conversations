@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1182" height="240" viewBox="0 0 1182 240" role="img" aria-label="rustc diagnostic">
+  <rect width="100%" height="100%" rx="8" fill="#1c1b22"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">
+    <text x="20" y="36.0" fill="#f87171" xml:space="preserve">error[E0382]: use of moved value: `session`</text>
+    <text x="20" y="56.0" fill="#7dd3fc" xml:space="preserve">  --&gt; dialogues/double_respond.rs:20:19</text>
+    <text x="20" y="76.0" fill="#7dd3fc" xml:space="preserve">   |</text>
+    <text x="20" y="96.0" fill="#e5e7eb" xml:space="preserve">15 |     let session = Session::new().call(BookTrip {</text>
+    <text x="20" y="116.0" fill="#7dd3fc" xml:space="preserve">   |         ------- move occurs because `session` has type `Session&lt;dialogue::AwaitingTrip&gt;`, which does not implement the `Copy` trait</text>
+    <text x="20" y="136.0" fill="#e5e7eb" xml:space="preserve">...</text>
+    <text x="20" y="156.0" fill="#e5e7eb" xml:space="preserve">19 |     let _first = session.respond(answers.clone());</text>
+    <text x="20" y="176.0" fill="#7dd3fc" xml:space="preserve">   |                  ------- value moved here</text>
+    <text x="20" y="196.0" fill="#e5e7eb" xml:space="preserve">20 |     let _second = session.respond(answers);</text>
+    <text x="20" y="216.0" fill="#7dd3fc" xml:space="preserve">   |                   ^^^^^^^ value used here after move</text>
+  </g>
+</svg>

@@ -239,6 +239,9 @@ fn an_earlier_round_presented_again_forks_the_dialogue() {
 
     assert_ne!(economy.booking_ref, business.booking_ref);
     assert_ne!(economy.quote_cents, business.quote_cents);
+    // The two figures the article quotes; pricing is deterministic on purpose.
+    assert_eq!(economy.quote_cents, 70_000);
+    assert_eq!(business.quote_cents, 115_000);
 }
 
 /// An `elicitation/create` result carrying a refusal. The content is present

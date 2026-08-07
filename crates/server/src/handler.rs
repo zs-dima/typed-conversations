@@ -1,8 +1,11 @@
 //! The MRTR handler: the one place the tag becomes a type, and the one place
 //! untyped JSON becomes an answer.
 //!
-//! Written by hand, not with `#[tool]`: the macro drops `request_state` and
-//! `input_responses`, the two fields MRTR is made of.
+//! Written by hand, not with `#[tool]`. Until rmcp 3.1.1 the macro had no way
+//! to reach `request_state` and `input_responses`, the two fields MRTR is made
+//! of; 3.1.1 added extractors for both. The reason that outlives that is
+//! `Self::tool`: the published `inputSchema` and `outputSchema` are the strings
+//! the contract emitted, and the macro derives them from a Rust type instead.
 //!
 //! ```text
 //! resume(requestState)  ──▶  match Resumed { … }  ──▶  parse answers

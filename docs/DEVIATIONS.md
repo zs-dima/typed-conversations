@@ -1,7 +1,7 @@
 # Deviations
 
-Where the implementation departs from [plan.md](plan.md), and why. One entry per departure, added when the
-departure is made, not reconstructed afterwards.
+Where the implementation departs from [SCOPE.md](SCOPE.md) — the plan as it was written — and why. One entry
+per departure, added when the departure is made, not reconstructed afterwards.
 
 An empty section is a real answer: it means the plan held.
 
@@ -16,7 +16,7 @@ needs to name the variant *and* the target, because the variant is what the hand
 target is where the generated transition lands — `|` alone could carry only one of the two. And `result` was
 both a keyword and the name of the method it generates, which made the sentence "`result` is defined exactly
 once" ambiguous about which `result` was meant. `docs/CONTRACT.md` carries the grammar, gated against what the
-parser prints; `docs/plan.md` no longer carries a second copy.
+parser prints; `docs/SCOPE.md` no longer carries a second copy.
 
 **The contract language gained bounded integers.** The plan's grammar had a bare `int`. That left two problems
 with no good answer: the emitted JSON Schema was a shape echo with nothing in it that JSON Schema 2020-12 can do
@@ -211,7 +211,7 @@ the next instance of this binary, so two of them cannot continue each other's di
 therefore *fails loudly* under the development affordance instead of quietly holding on a public secret, which
 is the right way round. It is a flag somebody types rather than a fallback, `TC_STATE_KEY` still wins when set,
 and `make run-http` passes it so the README stays one command on every platform. The entropy is the operating
-system's, reached through `std::hash::RandomState` rather than a new dependency (`plan.md` names none for this).
+system's, reached through `std::hash::RandomState` rather than a new dependency (`SCOPE.md` names none for this).
 
 That last part is also why the generation sits in the binary and not in the recipe, which was the first
 instinct. Recipes here run under `sh` on a machine with Git Bash and `cmd` on one without — the same
@@ -284,7 +284,7 @@ experience, form mode elicitation schemas are limited to flat objects with primi
 spec's examples show that top level as `type`, `properties` and `required`.
 
 What the spec does not do is enumerate the keys a server may *not* put there, and the two SDKs fill that
-silence differently — in both directions, which is the part worth having. rmcp 3.0.1's `ElicitationSchema` is
+silence differently — in both directions, which is the part worth having. rmcp 3.1.1's `ElicitationSchema` is
 `type`, `title`, `properties`, `required`, `description`. mcp_dart 2.4.0's allowlist for
 `ElicitRequest.requestedSchema` is `$schema`, `type`, `properties`, `required`, and it throws on anything else.
 So each SDK permits a key the other does not, and rmcp forwarded the extra keywords without comment while the
@@ -434,7 +434,7 @@ live in `crates/server/src/fixtures.rs` behind `--conformance-fixtures` (the exa
 the same codec and the same verify-then-read discipline as the booking dialogue. Third: the default suite
 predates 2026-07-28, so the scene runs `--suite all --spec-version 2026-07-28` with a committed baseline
 (`tool/conformance/expected-failures.yaml`) naming what is out of scope and why; the MRTR elicitation scenarios
-are not in it, so a regression there fails the target. One rmcp 3.0.1 nit is baselined per-check:
+are not in it, so a regression there fails the target. One rmcp 3.1.1 nit is baselined per-check:
 it rejects optional whitespace around `Mcp-Name` values, which RFC 9110 says to trim.
 
 **The fixtures now answer a cancellation the way the booking dialogue does.** They were written so that every
@@ -462,7 +462,7 @@ given. Round 2 is now asked again as round 2, carrying the name forward.
 `an_unanswered_second_round_is_asked_again_as_the_second_round` is what holds it.
 
 Recorded here because both are changes to what the server puts on the wire, and because the suite is a manual
-run: the box in `plan.md` § 5 means "green when last run", so a fixture edit and a conformance run belong in
+run: the line in `SCOPE.md` § 5 means "green when last run", so a fixture edit and a conformance run belong in
 the same commit.
 
 **The witness refusal is `-32021`, not a generic error.** SEP-2575 gives the missing-capability refusal its own
@@ -499,7 +499,7 @@ old exclusion, which had worked only because `lib/generated` was outside the pat
 answer anyway: the file declares its own status instead of a makefile remembering it on its behalf.
 
 **Observability is `dart:developer`, not a logging package.** The reference app routes controller events into
-`package:l` and Sentry; `docs/plan.md` §3.2 allows neither, and a one-screen demo needs neither. `log()` is in
+`package:l` and Sentry; `docs/SCOPE.md` §3.2 allows neither, and a one-screen demo needs neither. `log()` is in
 the SDK, shows up in the DevTools timeline, and costs nothing in release. What it buys is that
 `handle(..., name: 'submit')` finally goes somewhere, that an error off the main path reaches `AppError`
 instead of a console a GUI-subsystem binary does not have, and that `make video` records a window that failed
@@ -524,3 +524,10 @@ with the four inset steps that are used derived from it.
 **Flutter 3.44 narrowed `widgets.dart`.** It re-exports `foundation.dart` as `show Brightness, UniqueKey`, so
 the reference app's habit of reaching `Diagnosticable` and the `*Property` classes through a `material.dart`
 import does not carry over. `AppTheme` imports `package:flutter/foundation.dart` explicitly.
+
+**DCM runs in CI only once a licence reaches it.** `dcm analyze` detects a CI server and refuses to run without
+`DCM_CI_KEY` and `DCM_EMAIL`, so the `flutter` job failed on the one step that had never run anywhere but a
+developer's machine. `make flutter-check` still runs the whole chain locally; `DCM=0` drops the step, and the
+workflow passes that whenever the secrets are absent, so configuring them later turns the rules back on with no
+further change. What CI keeps either way is the part that gates correctness rather than style: `pub get`, the
+format check, `flutter analyze` with the generated library included, and the tests.

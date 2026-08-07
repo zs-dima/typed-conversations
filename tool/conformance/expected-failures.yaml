@@ -41,7 +41,7 @@ server:
   - caching
   - http-custom-header-server-validation
 
-# rmcp 3.0.1 rejects optional whitespace around Mcp-Name header values
+# rmcp 3.1.1 rejects optional whitespace around Mcp-Name header values
 # (RFC 9110 §5.5 says to trim it). Transport behaviour, pinned dependency;
 # every other header-validation check passes.
   - http-header-validation:sep-2243-server-accepts-whitespace-header-value

@@ -29,7 +29,15 @@ conformance:
 # The article's video, rendered the way its figures are: from a scripted run.
 # Two app windows, one QR read off the screen, one booking, recorded by
 # ffmpeg, verified by the autopilot's own output. Needs ffmpeg and a display.
+#
+# The last step is the still the article embeds, because a video does not
+# survive RSS or a mail client. `-sseof -1.5` takes it from the end, where both
+# windows are settled: the QR on the left, the finished booking on the right.
+# The scene's timing is the autopilot's, so a changed script moves this frame
+# and the alt text in the article describes what it no longer shows: look at
+# the PNG after re-recording.
 video:
 	cd app && flutter build windows --release
 	cargo build -q --release -p server
 	cargo run -q --release -p client -- scene video
+	ffmpeg -y -sseof -1.5 -i docs/media/reattach.mp4 -frames:v 1 -vf "scale=2000:-2" docs/media/reattach.png

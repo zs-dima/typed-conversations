@@ -3,7 +3,7 @@
 /// `DialogueController` names each round it runs (`handle(..., name:
 /// 'submit')`); without an observer those names go nowhere.
 ///
-/// `dart:developer`, not a logging package: `docs/plan.md` §3.2 allows
+/// `dart:developer`, not a logging package: `docs/SCOPE.md` §3.2 allows
 /// neither `package:l` nor Sentry here.
 library;
 

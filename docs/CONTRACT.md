@@ -124,7 +124,7 @@ object: `description`, `enum`, `minimum` and `maximum` are all legal inside a pr
 `int(1..9)` worth declaring.
 
 What the spec does not do is enumerate the forbidden top-level keys, and the two SDKs fill that silence
-differently in both directions. `rmcp` 3.0.1 models the subset as `type`, `title`, `properties`, `required`
+differently in both directions. `rmcp` 3.1.1 models the subset as `type`, `title`, `properties`, `required`
 and `description`. `mcp_dart` 2.4.0 allows `type`, `properties`, `required` and `$schema`, and throws on
 anything else. Each permits a key the other does not; what both accept is `type`, `properties` and `required`,
 and that intersection is what the elicitation dialect emits.

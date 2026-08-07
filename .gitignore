@@ -19,7 +19,13 @@ target
 docs/editorial/
 
 # Rendered media (make video); published alongside the article, not in git.
-docs/media/
+# The poster frame is the exception, and deliberately: it is the article's one
+# picture, and every other illustration is served from a pinned raw URL in this
+# repository. A still that lived only in a blog's media library would be the one
+# figure whose provenance nobody can check. A glob, not `docs/media/`, because
+# git cannot re-include a file whose parent directory is excluded.
+docs/media/*
+!docs/media/reattach.png
 
 # requestState blobs written by the reattach scene.
 target/reattach-states/

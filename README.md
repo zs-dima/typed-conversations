@@ -3,7 +3,7 @@
 [![CI](https://github.com/zs-dima/typed-conversations/actions/workflows/ci.yml/badge.svg)](https://github.com/zs-dima/typed-conversations/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![MSRV 1.97](https://img.shields.io/badge/MSRV-1.97-orange)
-![rmcp 3.0.1](https://img.shields.io/badge/rmcp-3.0.1-blue)
+![rmcp 3.1.1](https://img.shields.io/badge/rmcp-3.1.1-blue)
 ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-brightgreen)
 
 Companion demo for **Typed Conversations: Make Illegal Agent Dialogues Unrepresentable**, Part 2 of the *Typed Agents* series, after [sessions-vs-continuations](https://github.com/zs-dima/sessions-vs-continuations).
@@ -78,7 +78,7 @@ cargo run -p client -- demo --refuse
 |---|---|
 | [docs/CONTRACT.md](docs/CONTRACT.md) | the contract language, its grammar, and what each generated output guarantees |
 | [docs/LIMITS.md](docs/LIMITS.md) | what the types do **not** catch, stated plainly |
-| [docs/plan.md](docs/plan.md) | the engineering scope and the verified upstream facts behind it |
+| [docs/SCOPE.md](docs/SCOPE.md) | the engineering scope and the verified upstream facts behind it |
 | [docs/DEVIATIONS.md](docs/DEVIATIONS.md) | where the implementation departs from the plan, and why |
 
 ## How it is put together

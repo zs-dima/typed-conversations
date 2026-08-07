@@ -40,8 +40,15 @@ flutter-test:
 flutter-build:
 	cd $(FLUTTER_DIR) && flutter build windows --release
 
+# DCM will not analyse on a CI server without a purchased licence (`DCM_CI_KEY`
+# and `DCM_EMAIL`, which it reads from the environment). Its rules are style
+# advice for a person, so `DCM=0` drops the step rather than failing the Dart
+# gate. Make's own conditional, not a shell test: recipes run under whatever
+# shell make found.
+DCM_STEP := $(if $(filter 0,$(DCM)),,flutter-dcm)
+
 # The Dart half of `pre-commit`, which cannot depend on it: this needs a Flutter
 # SDK, and the README promises a Rust-only contributor needs Rust and nothing
 # else. Run it after touching the contract or anything under app; CI
 # runs it on every push.
-flutter-check: flutter-get flutter-format-check flutter-analyze flutter-dcm flutter-test
+flutter-check: flutter-get flutter-format-check flutter-analyze $(DCM_STEP) flutter-test

@@ -96,7 +96,7 @@ analyzer:
     # `prefer_relative_imports` is deliberately absent: it is switched off under
     # `linter: rules:` below, and it is the direct opposite of
     # `always_use_package_imports` two lines up. A severity on a rule nobody
-    # enabled does nothing (see VENDORED.md), so the only thing it could ever
+    # enabled does nothing, so the only thing it could ever
     # do here is fire the day somebody enables it, against every `package:`
     # import in `lib/` at once.
     avoid_slow_async_io: error

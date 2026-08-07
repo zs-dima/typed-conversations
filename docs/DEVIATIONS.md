@@ -390,7 +390,7 @@ machine that is not Windows.
 
 **The shared lint ruleset is vendored, not approximated.** `app/packages/lints_tool` is `auth-app`'s
 `lints_tool` copied in, so the two projects lint under the same rules and not a hand-picked subset of them.
-The deltas are three and are listed in its `VENDORED.md`; one is load-bearing. Upstream excludes
+The deltas are three, and one is load-bearing. Upstream excludes
 `lib/**/generated/**` from analysis, which here would silently disable the gate on the Dart emitter: the very
 mistake recorded two paragraphs above. `exclude` lists merge as a union across an `include`, so it cannot be
 overridden downstream and has to be removed at the source. Formatting is excluded the other way round: the

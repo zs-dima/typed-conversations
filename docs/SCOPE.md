@@ -540,7 +540,7 @@ Dependencies: `rmcp = "=3.1.1"` with features `server`, `client`, `elicitation`,
 (decode), `win32` + `ffi` (screen capture), `window_manager` (scene layout),
 `control` (controllers), `meta` (unpinned, since the SDK constrains it, for `@immutable` on the value classes).
 Dev-only: `test`, capped at `^1.31.0` by the `test_api` that `flutter_test` pins, and `lints_tool`, the shared
-ruleset vendored from `auth-app` into `app/packages/lints_tool` with the deltas its `VENDORED.md`
+ruleset vendored from `auth-app` into `app/packages/lints_tool` with the deltas `docs/DEVIATIONS.md`
 records. DCM reads that package's `dart_code_metrics:` block; `make flutter-dcm` is the gate.
 
 ### 3.3 Make targets

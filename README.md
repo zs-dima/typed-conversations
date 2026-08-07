@@ -6,7 +6,7 @@
 ![rmcp 3.1.1](https://img.shields.io/badge/rmcp-3.1.1-blue)
 ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-brightgreen)
 
-Companion demo for **Typed Conversations: Make Illegal Agent Dialogues Unrepresentable**, Part 2 of the *Typed Agents* series, after [sessions-vs-continuations](https://github.com/zs-dima/sessions-vs-continuations).
+Companion demo for **[Typed Conversations: Make Illegal Agent Dialogues Unrepresentable](https://dmitrii.app/typed-conversations-make-illegal-agent-dialogues-unrepresentable/)** — every figure in it is reproducible from this tree ([mirror on Medium](https://zs-dima.medium.com/typed-conversations-make-illegal-agent-dialogues-unrepresentable-7f255e19bbe8)). Part 2 of the *Typed Agents* series, after [sessions-vs-continuations](https://github.com/zs-dima/sessions-vs-continuations).
 
 **MCP types every message it carries. What types the order they arrive in?**
 
